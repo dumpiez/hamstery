@@ -46,6 +46,9 @@ export class MainMenu extends Scene {
     this.menu();
     this.scale.on(Scale.Events.RESIZE, this.menu, this);
     this.startBtn.on('pointerdown', () => { });
+    this.settingsBtn.on('pointerdown', () => {
+      this.scene.start('SettingsMenu');
+    });
 
     this.events.once(Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Scale.Events.RESIZE, this.menu, this);
