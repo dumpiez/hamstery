@@ -1,13 +1,13 @@
 import { GameObjects, Scale, Scene, Scenes } from 'phaser';
 
-export class Game extends Scene {
+export class MainMenu extends Scene {
   private bg!: GameObjects.Image;
   private logo!: GameObjects.Image;
   private startBtn!: GameObjects.Text;
   private settingsBtn!: GameObjects.Text;
 
   constructor() {
-    super('Game');
+    super('MainMenu');
   }
 
   preload() {

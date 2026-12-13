@@ -1,4 +1,4 @@
-import { Game as MainGame } from './scenes/Game';
+import { MainMenu } from './scenes/MainMenu.ts';
 import { AUTO, Game, Scale, Types } from 'phaser';
 
 // Find out more information about the Game Config at:
@@ -12,7 +12,7 @@ const config: Types.Core.GameConfig = {
     width: '100%',
     height: '100%',
   },
-  scene: [MainGame],
+  scene: [MainMenu],
 };
 
 const StartGame = (parent: string) => {
