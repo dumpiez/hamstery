@@ -13,28 +13,22 @@ export class Game extends Scene {
   }
 
   create() {
-    const windowWidth = window.innerWidth;
-    const windowHeight = window.innerHeight;
+    const { centerX, centerY } = this.cameras.main;
 
-    const bg = this.add.image(windowWidth, windowHeight, 'background');
+    const bg = this.add.image(centerX, centerY, 'background');
     bg.setScale(3, 1);
 
-    this.add.image(windowWidth / 2, windowHeight / 3, 'logo').setDepth(100);
+    this.add.image(centerX, centerY, 'logo').setDepth(100).setOrigin(0.5, 1.3);
     this.add
-      .text(
-        windowWidth / 2,
-        windowHeight / 1.5,
-        'Make something fun!\nand share it with us:\nsupport@phaser.io',
-        {
-          fontFamily: 'Arial Black',
-          fontSize: 38,
-          color: '#ffffff',
-          stroke: '#000000',
-          strokeThickness: 8,
-          align: 'center',
-        },
-      )
-      .setOrigin(0.5)
+      .text(centerX, centerY, 'Make something fun!\nand share it with us:\nsupport@phaser.io', {
+        fontFamily: 'Arial Black',
+        fontSize: 38,
+        color: '#ffffff',
+        stroke: '#000000',
+        strokeThickness: 8,
+        align: 'center',
+      })
+      .setOrigin(0.5, 0.1)
       .setDepth(100);
   }
 }
