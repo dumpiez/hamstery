@@ -45,5 +45,8 @@ export class SettingsMenu extends Scene {
     });
 
     closeBtn.setInteractive({ useHandCursor: true });
+    closeBtn.on('pointerdown', () => {
+      this.scene.start('MainMenu');
+    });
   }
 }
