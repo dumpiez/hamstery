@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import process from 'node:process';
 
 const phasermsg = () => {
   return {
