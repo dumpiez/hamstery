@@ -43,19 +43,19 @@ export class MainMenu extends Scene {
     this.startBtn.setInteractive({ useHandCursor: true });
     this.settingsBtn.setInteractive({ useHandCursor: true });
 
-    this.menu();
-    this.scale.on(Scale.Events.RESIZE, this.menu, this);
+    this.resize();
+    this.scale.on(Scale.Events.RESIZE, this.resize, this);
     this.startBtn.on('pointerdown', () => { });
     this.settingsBtn.on('pointerdown', () => {
       this.scene.start('SettingsMenu');
     });
 
     this.events.once(Scenes.Events.SHUTDOWN, () => {
-      this.scale.off(Scale.Events.RESIZE, this.menu, this);
+      this.scale.off(Scale.Events.RESIZE, this.resize, this);
     });
   }
 
-  private menu() {
+  private resize() {
     const { width, height } = this.scale;
     const potrait = height > width;
 
