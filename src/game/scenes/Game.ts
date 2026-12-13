@@ -44,11 +44,16 @@ export class Game extends Scene {
 
   private menu() {
     const { width, height } = this.scale;
+    const potrait = height > width;
 
-    this.bg.setPosition(width, height / 2);
+    this.bg.setPosition(width, height / 1.5);
     this.bg.setScale(3, 1);
 
     this.logo.setPosition(width / 2, height * 0.4);
-    this.text.setPosition(width / 2, height * 0.5).setOrigin(0.5, 0);
+    this.logo.setScale(potrait ? 0.6 : 1);
+    this.text
+      .setPosition(width / 2, height * (potrait ? 0.43 : 0.5))
+      .setOrigin(0.5, 0);
+    this.text.setScale(potrait ? 0.6 : 1);
   }
 }
