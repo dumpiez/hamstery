@@ -1,4 +1,4 @@
-import { Scene } from 'phaser';
+import { Scale, Scene, Scenes } from 'phaser';
 
 export class Game extends Scene {
   constructor() {
@@ -13,6 +13,15 @@ export class Game extends Scene {
   }
 
   create() {
+    this.menu();
+
+    this.scale.on(Scale.Events.RESIZE, this.menu, this);
+    this.events.once(Scenes.Events.SHUTDOWN, () => {
+      this.scale.off(Scale.Events.RESIZE, this.menu, this);
+    });
+  }
+
+  private menu() {
     const { width, height } = this.scale;
 
     const bg = this.add.image(width, height * 0.5, 'background');

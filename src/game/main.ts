@@ -9,8 +9,8 @@ const config: Types.Core.GameConfig = {
   backgroundColor: '#028af8',
   scale: {
     mode: Scale.RESIZE,
-    width: window.innerWidth,
-    height: window.innerHeight,
+    width: '100%',
+    height: '100%',
   },
   scene: [MainGame],
 };
