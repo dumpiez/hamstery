@@ -1,6 +1,10 @@
-import { Scale, Scene, Scenes } from 'phaser';
+import { GameObjects, Scale, Scene, Scenes } from 'phaser';
 
 export class Game extends Scene {
+  private bg!: GameObjects.Image;
+  private logo!: GameObjects.Image;
+  private text!: GameObjects.Text;
+
   constructor() {
     super('Game');
   }
@@ -13,25 +17,12 @@ export class Game extends Scene {
   }
 
   create() {
-    this.menu();
-
-    this.scale.on(Scale.Events.RESIZE, this.menu, this);
-    this.events.once(Scenes.Events.SHUTDOWN, () => {
-      this.scale.off(Scale.Events.RESIZE, this.menu, this);
-    });
-  }
-
-  private menu() {
-    const { width, height } = this.scale;
-
-    const bg = this.add.image(width, height * 0.5, 'background');
-    bg.setScale(3, 1);
-
-    this.add.image(width * 0.5, height * 0.35, 'logo').setDepth(100);
-    this.add
+    this.bg = this.add.image(0, 0, 'background');
+    this.logo = this.add.image(0, 0, 'logo').setDepth(100);
+    this.text = this.add
       .text(
-        width * 0.5,
-        height * 0.5,
+        0,
+        0,
         'Make something fun!\nand share it with us:\nsupport@phaser.io',
         {
           fontFamily: 'Arial Black',
@@ -42,7 +33,22 @@ export class Game extends Scene {
           align: 'center',
         },
       )
-      .setDepth(100)
-      .setOrigin(0.5, 0);
+      .setDepth(100);
+
+    this.menu();
+    this.scale.on(Scale.Events.RESIZE, this.menu, this);
+    this.events.once(Scenes.Events.SHUTDOWN, () => {
+      this.scale.off(Scale.Events.RESIZE, this.menu, this);
+    });
+  }
+
+  private menu() {
+    const { width, height } = this.scale;
+
+    this.bg.setPosition(width, height / 2);
+    this.bg.setScale(3, 1);
+
+    this.logo.setPosition(width / 2, height * 0.4);
+    this.text.setPosition(width / 2, height * 0.5).setOrigin(0.5, 0);
   }
 }
