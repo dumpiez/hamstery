@@ -52,6 +52,9 @@ export class MainMenu extends Scene {
 
     this.events.once(Scenes.Events.SHUTDOWN, () => {
       this.scale.off(Scale.Events.RESIZE, this.resize, this);
+      this.settingsBtn.off('pointerdown', () => {
+        this.scene.start('SettingsMenu');
+      });
     });
   }
 
@@ -71,7 +74,7 @@ export class MainMenu extends Scene {
     this.startBtn.setScale(potrait ? 0.6 : 1);
 
     this.settingsBtn
-      .setPosition(width / 2, height * (potrait ? 0.53 : 0.6))
+      .setPosition(width / 2, height * (potrait ? 0.47 : 0.6))
       .setOrigin(0.5, 0);
     this.settingsBtn.setScale(potrait ? 0.6 : 1);
   }

@@ -1,30 +1,22 @@
-import { Scene } from 'phaser';
+import { GameObjects, Scale, Scene, Scenes } from 'phaser';
 
 export class SettingsMenu extends Scene {
+  private graphics!: GameObjects.Graphics;
+  private overlay!: GameObjects.Rectangle;
+  private menuTitle!: GameObjects.Text;
+  private closeBtn!: GameObjects.Text;
+
   constructor() {
     super('SettingsMenu');
   }
 
   create() {
-    const { width, height } = this.scale;
+    this.overlay = this.add.rectangle(0, 0, 0, 0, 0x000000, 0.5);
 
-    this.add
-      .rectangle(width / 2, height / 2, width, height, 0x000000, 0.5)
-      .setOrigin(0.5);
+    this.graphics = this.add.graphics();
 
-    const graphics = this.add.graphics();
-    graphics.fillStyle(0xffffff, 1);
-    graphics.lineStyle(5, 0x000000, 1);
-    graphics.fillRoundedRect(
-      width / 6,
-      height / 8,
-      width / 1.5,
-      height / 1.3,
-      32,
-    );
-
-    this.add
-      .text(width / 2, 80, 'Settings', {
+    this.menuTitle = this.add
+      .text(0, 0, 'Settings', {
         fontFamily: 'Arial Black',
         fontSize: 38,
         color: '#ffffff',
@@ -32,10 +24,9 @@ export class SettingsMenu extends Scene {
         strokeThickness: 8,
         align: 'center',
       })
-      .setOrigin(0.5, 0)
       .setDepth(100);
 
-    const closeBtn = this.add.text(width / 1.28, 80, 'X', {
+    this.closeBtn = this.add.text(0, 0, 'X', {
       fontFamily: 'Arial Black',
       fontSize: 38,
       color: '#ffffff',
@@ -44,9 +35,46 @@ export class SettingsMenu extends Scene {
       align: 'center',
     });
 
-    closeBtn.setInteractive({ useHandCursor: true });
-    closeBtn.on('pointerdown', () => {
+    this.closeBtn.setInteractive({ useHandCursor: true });
+
+    this.resize();
+    this.closeBtn.on('pointerdown', () => {
       this.scene.start('MainMenu');
     });
+
+    this.scale.on(Scale.Events.RESIZE, this.resize, this);
+    this.events.once(Scenes.Events.SHUTDOWN, () => {
+      this.scale.off(Scale.Events.RESIZE, this.resize, this);
+      this.closeBtn.off('pointerdown', () => {
+        this.scene.start('MainMenu');
+      });
+    });
+  }
+
+  private resize() {
+    const { width, height } = this.scale;
+    const potrait = height > width;
+
+    this.overlay
+      .setPosition(width / 2, height / 2)
+      .setSize(width, height)
+      .setOrigin(0.5);
+
+    this.graphics.clear();
+    const boxWidth = width / 1.5;
+    this.graphics.fillStyle(0xffffff, 1);
+    this.graphics.fillRoundedRect(
+      width / 6,
+      height / 8,
+      boxWidth,
+      height / 1.3,
+      32,
+    );
+
+    this.closeBtn.setPosition(
+      width * (potrait ? 0.72 : 0.79),
+      potrait ? 120 : 90,
+    );
+    this.menuTitle.setPosition(width / 2, potrait ? 120 : 90).setOrigin(0.5, 0);
   }
 }
